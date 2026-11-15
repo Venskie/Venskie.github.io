@@ -162,6 +162,31 @@
         .nav-link.active-mobile { background-color: rgba(0, 240, 255, 0.1); color: #00f0ff; border-left: 4px solid #00f0ff; }
         
         #camera-feed { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+        /* NEW: Pure CSS Drone Feed Background */
+        .drone-feed-bg {
+            background-color: #020a02;
+            background-image: 
+                linear-gradient(rgba(57, 255, 20, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57, 255, 20, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: drone-pan 4s linear infinite;
+            position: absolute; inset: 0;
+        }
+        @keyframes drone-pan {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+        .drone-scanline {
+            position: absolute; top: 0; left: 0; right: 0; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            animation: drone-flicker 0.1s infinite;
+        }
+        @keyframes drone-flicker {
+            0% { opacity: 0.8; } 50% { opacity: 0.9; } 100% { opacity: 0.8; }
+        }
     </style>
 </head>
 <body class="text-gray-300 font-mono scanlines grid-bg">
@@ -821,23 +846,27 @@
                                 </h4>
                                 <span class="text-[10px] text-sib-green">LIVE FEED</span>
                             </div>
+                            <!-- FIXED Drone Feed with pure CSS Background -->
                             <div class="relative aspect-video bg-black border border-sib-gray overflow-hidden mb-4">
-                                <img src="https://images.unsplash.com/photo-1473625247510-6ceb4154cbed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Drone Feed" class="w-full h-full object-cover grayscale-[50%] opacity-80">
+                                <div class="drone-feed-bg"></div>
+                                <div class="drone-scanline"></div>
                                 <div class="absolute inset-0 pointer-events-none">
-                                    <div class="absolute top-2 left-2 text-[10px] text-sib-green font-mono">ALT: 420M</div>
-                                    <div class="absolute top-2 right-2 text-[10px] text-sib-green font-mono">SPD: 45KMH</div>
-                                    <div class="absolute bottom-2 left-2 text-[10px] text-sib-green font-mono">BAT: 87%</div>
-                                    <div class="absolute bottom-2 right-2 text-[10px] text-sib-red font-mono flex items-center gap-1"><div class="w-2 h-2 bg-sib-red rounded-full"></div> REC</div>
-                                    <div class="absolute top-1/2 left-1/2 w-16 h-16 -translate-x-1/2 -translate-y-1/2 border border-sib-green/50">
+                                    <div class="absolute top-2 left-2 text-[10px] text-sib-green font-mono">ALT: <span id="drone-alt">420</span>M</div>
+                                    <div class="absolute top-2 right-2 text-[10px] text-sib-green font-mono">SPD: <span id="drone-spd">45</span>KMH</div>
+                                    <div class="absolute bottom-2 left-2 text-[10px] text-sib-green font-mono">BAT: <span id="drone-bat">87</span>%</div>
+                                    <div class="absolute bottom-2 right-2 text-[10px] text-sib-red font-mono flex items-center gap-1"><div class="w-2 h-2 bg-sib-red rounded-full animate-pulse"></div> REC</div>
+                                    <div class="absolute top-1/2 left-1/2 w-24 h-24 -translate-x-1/2 -translate-y-1/2 border border-sib-green/50">
                                         <div class="absolute top-0 left-1/2 w-[1px] h-full bg-sib-green/50 -translate-x-1/2"></div>
                                         <div class="absolute top-1/2 left-0 h-[1px] w-full bg-sib-green/50 -translate-y-1/2"></div>
+                                        <div class="absolute top-1/2 left-1/2 w-2 h-2 bg-sib-green -translate-x-1/2 -translate-y-1/2 rounded-full"></div>
                                     </div>
+                                    <div class="absolute top-4 left-1/2 -translate-x-1/2 text-[9px] text-sib-green font-mono tracking-widest opacity-50">THERMAL OVERLAY ACTIVE</div>
                                 </div>
                             </div>
                             <div class="grid grid-cols-3 gap-2 text-[10px] font-mono text-center">
-                                <button class="border border-sib-gray py-1 text-gray-400 hover:border-sib-green hover:text-sib-green">SCAN</button>
-                                <button class="border border-sib-gray py-1 text-gray-400 hover:border-sib-green hover:text-sib-green">ZOOM</button>
-                                <button class="border border-sib-gray py-1 text-gray-400 hover:border-sib-green hover:text-sib-green">RTB</button>
+                                <button class="border border-sib-gray py-1 text-gray-400 hover:border-sib-green hover:text-sib-green transition-colors">SCAN</button>
+                                <button class="border border-sib-gray py-1 text-gray-400 hover:border-sib-green hover:text-sib-green transition-colors">ZOOM</button>
+                                <button class="border border-sib-gray py-1 text-gray-400 hover:border-sib-green hover:text-sib-green transition-colors">RTB</button>
                             </div>
                         </div>
 
@@ -995,7 +1024,6 @@
                 }
             });
 
-            // Toggle no results message
             if (visibleCount === 0) {
                 noResults.classList.remove('hidden');
                 noResults.classList.add('flex');
@@ -1004,7 +1032,6 @@
                 noResults.classList.remove('flex');
             }
 
-            // Toggle clear button
             if (filter.length > 0) {
                 clearBtn.classList.remove('hidden');
             } else {
@@ -1089,6 +1116,14 @@
         // GPS Radar Ping
         function updatePing() { const ping = Math.floor(Math.random() * 40) + 10; document.getElementById('ping-time').innerText = ping + "ms"; }
         setInterval(updatePing, 2000); updatePing();
+
+        // NEW: Drone Telemetry Updates
+        function updateDroneTelemetry() {
+            document.getElementById('drone-alt').innerText = Math.floor(Math.random() * 100) + 380;
+            document.getElementById('drone-spd').innerText = Math.floor(Math.random() * 20) + 35;
+            document.getElementById('drone-bat').innerText = Math.max(50, Math.floor(Math.random() * 5) + 85);
+        }
+        setInterval(updateDroneTelemetry, 1500);
 
         // Mission Countdown Timer
         const countDownDate = new Date().getTime() + (2 * 60 * 60 * 1000);
