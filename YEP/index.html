@@ -172,10 +172,8 @@
         <div class="loader-bar"></div>
     </div>
 
-    <!-- Responsive Header -->
     <header class="border-b border-sib-gray/50 bg-sib-dark/90 backdrop-blur-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center text-xs sm:text-sm relative">
-            <!-- Logo -->
             <div class="flex items-center space-x-4 cursor-pointer z-10" onclick="showPage('command-center')">
                 <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-sib-gold">
                     <path d="M50 5 L90 25 V75 L50 95 L10 75 V25 Z" stroke="currentColor" stroke-width="3" fill="#0a1120"/>
@@ -192,7 +190,6 @@
                 </div>
             </div>
 
-            <!-- Desktop Nav -->
             <nav class="hidden md:flex items-center space-x-2 sm:space-x-6">
                 <button onclick="showPage('command-center')" class="nav-link active hover:text-sib-cyan transition-colors">COMMAND</button>
                 <button onclick="showPage('mission')" class="nav-link hover:text-sib-cyan transition-colors">MISSION</button>
@@ -206,7 +203,6 @@
                 </div>
             </nav>
 
-            <!-- Mobile Menu Button & Secure Icon -->
             <div class="md:hidden flex items-center space-x-4 z-10">
                 <div class="flex items-center space-x-2 border border-sib-gray px-2 py-1 bg-sib-navy">
                     <div class="pulse-dot" style="width: 6px; height: 6px;"></div>
@@ -221,7 +217,6 @@
                 </button>
             </div>
 
-            <!-- Mobile Dropdown Menu -->
             <div id="mobile-menu" class="hidden absolute top-full left-0 right-0 bg-sib-navy/95 backdrop-blur-md border-b border-sib-gray flex flex-col py-4 px-6 space-y-4 text-sm">
                 <button onclick="showPage('command-center')" class="nav-link-m active-mobile text-left py-2 text-gray-300 hover:text-sib-cyan transition-colors">COMMAND CENTER</button>
                 <button onclick="showPage('mission')" class="nav-link-m text-left py-2 text-gray-300 hover:text-sib-cyan transition-colors">ACTIVE MISSION</button>
@@ -457,52 +452,164 @@
                     <span class="text-[10px] text-gray-500">// SECURE CONNECTION</span>
                 </div>
 
-                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-green transition-all cursor-pointer relative overflow-hidden">
+                <!-- Search Bar -->
+                <div class="mb-12 relative flex items-center">
+                    <div class="absolute left-4 text-sib-gray">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="agent-search" 
+                        placeholder="SEARCH DATABASE: ALIAS, ID, STATUS, LOCATION..." 
+                        class="w-full bg-sib-navy/50 border border-sib-gray pl-12 pr-4 py-4 text-sm text-white focus:outline-none focus:border-sib-green tracking-widest transition-colors"
+                    >
+                    <button onclick="clearSearch()" id="clear-btn" class="absolute right-4 text-sib-gray hover:text-sib-red hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+
+                <!-- Roster Grid -->
+                <div id="roster-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Agent 1: NOVA -->
+                    <div class="agent-card group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-green transition-all cursor-pointer relative overflow-hidden">
                         <div class="absolute top-0 right-0 w-20 h-20 bg-sib-green/5 blur-2xl group-hover:bg-sib-green/20 transition-all"></div>
-                        <div class="relative w-24 h-24 mb-4">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-full h-full object-cover rounded-full border-2 border-sib-green grayscale">
-                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-sib-green rounded-full border-2 border-sib-dark"></div>
+                        <div class="relative w-24 h-24 mb-4 text-sib-green">
+                            <svg viewBox="0 0 100 100" fill="none" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="2" fill="#0a1120"/>
+                                <path d="M50 30 C40 30 35 40 35 50 C35 60 40 65 50 65 C60 65 65 60 65 50 C65 40 60 30 50 30 Z" fill="#1a1f2c"/>
+                                <path d="M25 85 C25 70 35 65 50 65 C65 65 75 70 75 85" fill="#1a1f2c"/>
+                            </svg>
+                            <div class="absolute bottom-1 right-1 w-4 h-4 bg-sib-green rounded-full border-2 border-sib-dark"></div>
                         </div>
                         <h4 class="text-white font-display text-lg tracking-wide">NOVA</h4>
-                        <p class="text-[10px] text-gray-500 mb-2">F-IoT-8821</p>
+                        <p class="text-[10px] text-gray-500 mb-2">F-SCT-8821</p>
                         <div class="flex items-center gap-2 text-[10px] text-sib-green mb-4"><div class="pulse-dot-green"></div> ACTIVE</div>
                         <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: Berlin, DE</p>
                     </div>
 
-                    <div class="group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-amber transition-all cursor-pointer relative overflow-hidden">
+                    <!-- Agent 2: SPECTRE -->
+                    <div class="agent-card group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-amber transition-all cursor-pointer relative overflow-hidden">
                         <div class="absolute top-0 right-0 w-20 h-20 bg-sib-amber/5 blur-2xl group-hover:bg-sib-amber/20 transition-all"></div>
-                        <div class="relative w-24 h-24 mb-4">
-                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-full h-full object-cover rounded-full border-2 border-sib-amber grayscale">
-                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-sib-amber rounded-full border-2 border-sib-dark"></div>
+                        <div class="relative w-24 h-24 mb-4 text-sib-amber">
+                            <svg viewBox="0 0 100 100" fill="none" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="2" fill="#0a1120"/>
+                                <path d="M50 30 C40 30 35 40 35 50 C35 60 40 65 50 65 C60 65 65 60 65 50 C65 40 60 30 50 30 Z" fill="#1a1f2c"/>
+                                <path d="M25 85 C25 70 35 65 50 65 C65 65 75 70 75 85" fill="#1a1f2c"/>
+                            </svg>
+                            <div class="absolute bottom-1 right-1 w-4 h-4 bg-sib-amber rounded-full border-2 border-sib-dark"></div>
                         </div>
                         <h4 class="text-white font-display text-lg tracking-wide">SPECTRE</h4>
-                        <p class="text-[10px] text-gray-500 mb-2">F-IoT-3340</p>
+                        <p class="text-[10px] text-gray-500 mb-2">C-CBR-3340</p>
                         <div class="flex items-center gap-2 text-[10px] text-sib-amber mb-4"><div class="w-2 h-2 bg-sib-amber rounded-full"></div> DARK MODE</div>
                         <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: [REDACTED]</p>
                     </div>
 
-                    <div class="group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-red transition-all cursor-pointer relative overflow-hidden">
+                    <!-- Agent 3: VIPER -->
+                    <div class="agent-card group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-red transition-all cursor-pointer relative overflow-hidden">
                         <div class="absolute top-0 right-0 w-20 h-20 bg-sib-red/5 blur-2xl group-hover:bg-sib-red/20 transition-all"></div>
-                        <div class="relative w-24 h-24 mb-4">
-                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-full h-full object-cover rounded-full border-2 border-sib-red grayscale">
-                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-sib-red rounded-full border-2 border-sib-dark"></div>
+                        <div class="relative w-24 h-24 mb-4 text-sib-red">
+                            <svg viewBox="0 0 100 100" fill="none" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="2" fill="#0a1120"/>
+                                <path d="M50 30 C40 30 35 40 35 50 C35 60 40 65 50 65 C60 65 65 60 65 50 C65 40 60 30 50 30 Z" fill="#1a1f2c"/>
+                                <path d="M25 85 C25 70 35 65 50 65 C65 65 75 70 75 85" fill="#1a1f2c"/>
+                            </svg>
+                            <div class="absolute bottom-1 right-1 w-4 h-4 bg-sib-red rounded-full border-2 border-sib-dark"></div>
                         </div>
                         <h4 class="text-white font-display text-lg tracking-wide">VIPER</h4>
-                        <p class="text-[10px] text-gray-500 mb-2">F-IoT-9912</p>
+                        <p class="text-[10px] text-gray-500 mb-2">S-OPS-9912</p>
                         <div class="flex items-center gap-2 text-[10px] text-sib-red mb-4"><div class="pulse-dot"></div> COMPROMISED</div>
                         <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: Unknown</p>
                     </div>
 
-                    <div class="group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-gray-500 transition-all cursor-pointer relative overflow-hidden opacity-60">
-                        <div class="relative w-24 h-24 mb-4">
-                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-full h-full object-cover rounded-full border-2 border-gray-500 grayscale">
+                    <!-- Agent 4: RAVEN -->
+                    <div class="agent-card group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-gray-500 transition-all cursor-pointer relative overflow-hidden opacity-60">
+                        <div class="relative w-24 h-24 mb-4 text-gray-500">
+                            <svg viewBox="0 0 100 100" fill="none" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="2" fill="#0a1120"/>
+                                <path d="M50 30 C40 30 35 40 35 50 C35 60 40 65 50 65 C60 65 65 60 65 50 C65 40 60 30 50 30 Z" fill="#1a1f2c"/>
+                                <path d="M25 85 C25 70 35 65 50 65 C65 65 75 70 75 85" fill="#1a1f2c"/>
+                            </svg>
                         </div>
                         <h4 class="text-white font-display text-lg tracking-wide">RAVEN</h4>
-                        <p class="text-[10px] text-gray-500 mb-2">F-IoT-1021</p>
+                        <p class="text-[10px] text-gray-500 mb-2">F-INT-1021</p>
                         <div class="flex items-center gap-2 text-[10px] text-gray-500 mb-4">KIA</div>
                         <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: [CLASSIFIED]</p>
                     </div>
+
+                    <!-- Agent 5: WRAITH -->
+                    <div class="agent-card group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-green transition-all cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-sib-green/5 blur-2xl group-hover:bg-sib-green/20 transition-all"></div>
+                        <div class="relative w-24 h-24 mb-4 text-sib-green">
+                            <svg viewBox="0 0 100 100" fill="none" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="2" fill="#0a1120"/>
+                                <path d="M50 30 C40 30 35 40 35 50 C35 60 40 65 50 65 C60 65 65 60 65 50 C65 40 60 30 50 30 Z" fill="#1a1f2c"/>
+                                <path d="M25 85 C25 70 35 65 50 65 C65 65 75 70 75 85" fill="#1a1f2c"/>
+                            </svg>
+                            <div class="absolute bottom-1 right-1 w-4 h-4 bg-sib-green rounded-full border-2 border-sib-dark"></div>
+                        </div>
+                        <h4 class="text-white font-display text-lg tracking-wide">WRAITH</h4>
+                        <p class="text-[10px] text-gray-500 mb-2">S-OPS-5590</p>
+                        <div class="flex items-center gap-2 text-[10px] text-sib-green mb-4"><div class="pulse-dot-green"></div> ACTIVE</div>
+                        <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: Tokyo, JP</p>
+                    </div>
+
+                    <!-- Agent 6: TITAN -->
+                    <div class="agent-card group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-green transition-all cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-sib-green/5 blur-2xl group-hover:bg-sib-green/20 transition-all"></div>
+                        <div class="relative w-24 h-24 mb-4 text-sib-green">
+                            <svg viewBox="0 0 100 100" fill="none" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="2" fill="#0a1120"/>
+                                <path d="M50 30 C40 30 35 40 35 50 C35 60 40 65 50 65 C60 65 65 60 65 50 C65 40 60 30 50 30 Z" fill="#1a1f2c"/>
+                                <path d="M25 85 C25 70 35 65 50 65 C65 65 75 70 75 85" fill="#1a1f2c"/>
+                            </svg>
+                            <div class="absolute bottom-1 right-1 w-4 h-4 bg-sib-green rounded-full border-2 border-sib-dark"></div>
+                        </div>
+                        <h4 class="text-white font-display text-lg tracking-wide">TITAN</h4>
+                        <p class="text-[10px] text-gray-500 mb-2">F-SCT-1102</p>
+                        <div class="flex items-center gap-2 text-[10px] text-sib-green mb-4"><div class="pulse-dot-green"></div> ACTIVE</div>
+                        <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: Moscow, RU</p>
+                    </div>
+
+                    <!-- Agent 7: ECHO -->
+                    <div class="agent-card group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-gray-500 transition-all cursor-pointer relative overflow-hidden opacity-80">
+                        <div class="relative w-24 h-24 mb-4 text-gray-500">
+                            <svg viewBox="0 0 100 100" fill="none" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="2" fill="#0a1120"/>
+                                <path d="M50 30 C40 30 35 40 35 50 C35 60 40 65 50 65 C60 65 65 60 65 50 C65 40 60 30 50 30 Z" fill="#1a1f2c"/>
+                                <path d="M25 85 C25 70 35 65 50 65 C65 65 75 70 75 85" fill="#1a1f2c"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-white font-display text-lg tracking-wide">ECHO</h4>
+                        <p class="text-[10px] text-gray-500 mb-2">C-CBR-7745</p>
+                        <div class="flex items-center gap-2 text-[10px] text-gray-500 mb-4"><div class="w-2 h-2 bg-gray-500 rounded-full"></div> OFFLINE</div>
+                        <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: London, UK</p>
+                    </div>
+
+                    <!-- Agent 8: PHANTOM -->
+                    <div class="agent-card group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-amber transition-all cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-sib-amber/5 blur-2xl group-hover:bg-sib-amber/20 transition-all"></div>
+                        <div class="relative w-24 h-24 mb-4 text-sib-amber">
+                            <svg viewBox="0 0 100 100" fill="none" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="2" fill="#0a1120"/>
+                                <path d="M50 30 C40 30 35 40 35 50 C35 60 40 65 50 65 C60 65 65 60 65 50 C65 40 60 30 50 30 Z" fill="#1a1f2c"/>
+                                <path d="M25 85 C25 70 35 65 50 65 C65 65 75 70 75 85" fill="#1a1f2c"/>
+                            </svg>
+                            <div class="absolute bottom-1 right-1 w-4 h-4 bg-sib-amber rounded-full border-2 border-sib-dark"></div>
+                        </div>
+                        <h4 class="text-white font-display text-lg tracking-wide">PHANTOM</h4>
+                        <p class="text-[10px] text-gray-500 mb-2">S-OPS-8890</p>
+                        <div class="flex items-center gap-2 text-[10px] text-sib-amber mb-4"><div class="w-2 h-2 bg-sib-amber rounded-full"></div> DARK MODE</div>
+                        <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: Dubai, AE</p>
+                    </div>
+                </div>
+
+                <!-- No Results Found Message -->
+                <div id="no-results" class="hidden flex-col items-center justify-center mt-20 text-center">
+                    <div class="text-sib-red mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    </div>
+                    <p class="text-sib-red font-display text-xl tracking-widest mb-2">NO MATCHING RECORDS</p>
+                    <p class="text-gray-500 text-xs">Search parameter did not yield any active personnel files.</p>
                 </div>
             </section>
         </div>
@@ -850,17 +957,14 @@
             const target = document.getElementById(`page-${pageId}`);
             if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-            // Update Desktop Nav Active State
             document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
             const activeLink = document.querySelector(`.nav-link[onclick="showPage('${pageId}')"]`);
             if (activeLink) activeLink.classList.add('active');
 
-            // Update Mobile Nav Active State
             document.querySelectorAll('.nav-link-m').forEach(link => link.classList.remove('active-mobile'));
             const activeLinkM = document.querySelector(`.nav-link-m[onclick="showPage('${pageId}')"]`);
             if (activeLinkM) activeLinkM.classList.add('active-mobile');
 
-            // Close mobile menu on navigation
             document.getElementById('mobile-menu').classList.add('hidden');
 
             if (pageId !== 'toolkit' && cameraStream) stopCamera();
@@ -870,6 +974,51 @@
         document.getElementById('menu-btn').addEventListener('click', () => {
             document.getElementById('mobile-menu').classList.toggle('hidden');
         });
+
+        // Roster Search Logic
+        const searchInput = document.getElementById('agent-search');
+        const clearBtn = document.getElementById('clear-btn');
+        const noResults = document.getElementById('no-results');
+        
+        function filterRoster() {
+            const filter = searchInput.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.agent-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(filter)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Toggle no results message
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+                noResults.classList.add('flex');
+            } else {
+                noResults.classList.add('hidden');
+                noResults.classList.remove('flex');
+            }
+
+            // Toggle clear button
+            if (filter.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        }
+
+        searchInput.addEventListener('input', filterRoster);
+
+        function clearSearch() {
+            searchInput.value = '';
+            filterRoster();
+            searchInput.focus();
+        }
 
         // Particle Canvas
         const canvas = document.getElementById('particle-canvas');
