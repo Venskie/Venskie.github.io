@@ -40,20 +40,12 @@
             overflow-x: hidden;
         }
 
-        /* CRT Scanline Effect Overlay */
         .scanlines::before {
-            content: " ";
-            display: block;
-            position: fixed;
-            top: 0; left: 0; bottom: 0; right: 0;
+            content: " "; display: block; position: fixed; top: 0; left: 0; bottom: 0; right: 0;
             background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
-            background-size: 100% 4px;
-            z-index: 100;
-            pointer-events: none;
-            opacity: 0.3;
+            background-size: 100% 4px; z-index: 100; pointer-events: none; opacity: 0.3;
         }
 
-        /* Grid background */
         .grid-bg {
             background-image: 
                 linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
@@ -61,97 +53,72 @@
             background-size: 40px 40px;
         }
 
-        /* SPA Page System */
         .page { display: none; opacity: 0; transition: opacity 0.3s ease; }
         .page.active { display: block; opacity: 1; }
 
-        /* Glitch Effect */
         .glitch { position: relative; color: #fff; }
         .glitch::before, .glitch::after {
-            content: attr(data-text);
-            position: absolute; top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: #020408; overflow: hidden;
+            content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #020408; overflow: hidden;
         }
         .glitch::before {
-            left: 2px; text-shadow: -1px 0 #ff3b3b;
-            clip: rect(24px, 550px, 90px, 0);
-            animation: glitch-1 3s infinite linear alternate-reverse;
+            left: 2px; text-shadow: -1px 0 #ff3b3b; clip: rect(24px, 550px, 90px, 0); animation: glitch-1 3s infinite linear alternate-reverse;
         }
         .glitch::after {
-            left: -2px; text-shadow: -1px 0 #00f0ff;
-            clip: rect(85px, 550px, 140px, 0);
-            animation: glitch-2 2.5s infinite linear alternate-reverse;
+            left: -2px; text-shadow: -1px 0 #00f0ff; clip: rect(85px, 550px, 140px, 0); animation: glitch-2 2.5s infinite linear alternate-reverse;
         }
         @keyframes glitch-1 {
-            0% { clip: rect(30px, 9999px, 10px, 0); }
-            20% { clip: rect(50px, 9999px, 60px, 0); }
-            40% { clip: rect(10px, 9999px, 80px, 0); }
-            60% { clip: rect(80px, 9999px, 20px, 0); }
-            80% { clip: rect(100px, 9999px, 40px, 0); }
-            100% { clip: rect(20px, 9999px, 110px, 0); }
+            0% { clip: rect(30px, 9999px, 10px, 0); } 20% { clip: rect(50px, 9999px, 60px, 0); }
+            40% { clip: rect(10px, 9999px, 80px, 0); } 60% { clip: rect(80px, 9999px, 20px, 0); }
+            80% { clip: rect(100px, 9999px, 40px, 0); } 100% { clip: rect(20px, 9999px, 110px, 0); }
         }
         @keyframes glitch-2 {
-            0% { clip: rect(110px, 9999px, 20px, 0); }
-            20% { clip: rect(40px, 9999px, 100px, 0); }
-            40% { clip: rect(80px, 9999px, 50px, 0); }
-            60% { clip: rect(20px, 9999px, 80px, 0); }
-            80% { clip: rect(60px, 9999px, 110px, 0); }
-            100% { clip: rect(90px, 9999px, 30px, 0); }
+            0% { clip: rect(110px, 9999px, 20px, 0); } 20% { clip: rect(40px, 9999px, 100px, 0); }
+            40% { clip: rect(80px, 9999px, 50px, 0); } 60% { clip: rect(20px, 9999px, 80px, 0); }
+            80% { clip: rect(60px, 9999px, 110px, 0); } 100% { clip: rect(90px, 9999px, 30px, 0); }
         }
 
-        /* Card Scan Animation */
         .scan-box { position: relative; overflow: hidden; }
         .scan-box::after {
-            content: ''; position: absolute; top: 0; left: 0;
-            width: 100%; height: 10px;
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 10px;
             background: linear-gradient(to bottom, transparent, rgba(0, 240, 255, 0.8), transparent);
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
-            animation: scan-down 3s infinite linear;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5); animation: scan-down 3s infinite linear;
         }
         @keyframes scan-down {
-            0% { top: -10%; opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { top: 110%; opacity: 0; }
+            0% { top: -10%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 110%; opacity: 0; }
         }
 
-        /* Pulse Effect */
         .pulse-dot {
-            width: 8px; height: 8px; background-color: #ff3b3b;
-            border-radius: 50%; box-shadow: 0 0 10px #ff3b3b;
-            animation: pulse 2s infinite;
+            width: 8px; height: 8px; background-color: #ff3b3b; border-radius: 50%; box-shadow: 0 0 10px #ff3b3b; animation: pulse 2s infinite;
+        }
+        .pulse-dot-green {
+            width: 8px; height: 8px; background-color: #39ff14; border-radius: 50%; box-shadow: 0 0 10px #39ff14; animation: pulse-green 2s infinite;
         }
         @keyframes pulse {
             0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.7); }
             70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 59, 59, 0); }
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 59, 0); }
         }
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(57, 255, 20, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(57, 255, 20, 0); }
+        }
 
-        /* Loader Styles */
         #loader {
-            position: fixed; inset: 0; background: #020408;
-            z-index: 9999; display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
+            position: fixed; inset: 0; background: #020408; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease, visibility 0.5s ease;
         }
         #loader.hidden { opacity: 0; visibility: hidden; }
         .loader-text { font-family: 'Share Tech Mono', monospace; color: #00f0ff; margin-top: 20px; letter-spacing: 2px; }
         .loader-bar { width: 300px; height: 2px; background: #1a1f2c; margin-top: 10px; overflow: hidden; }
         .loader-bar::after {
-            content: ''; display: block; width: 30%; height: 100%;
-            background: #00f0ff; animation: loading 1.5s infinite;
+            content: ''; display: block; width: 30%; height: 100%; background: #00f0ff; animation: loading 1.5s infinite;
         }
         @keyframes loading {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(400%); }
+            0% { transform: translateX(-100%); } 100% { transform: translateX(400%); }
         }
 
         .stamp {
-            border: 4px solid #ff3b3b; color: #ff3b3b; padding: 5px 20px;
-            font-weight: bold; letter-spacing: 4px; transform: rotate(-15deg);
-            display: inline-block; font-family: 'Oswald', sans-serif;
-            opacity: 0.8; border-radius: 4px; font-size: 12px;
+            border: 4px solid #ff3b3b; color: #ff3b3b; padding: 5px 20px; font-weight: bold; letter-spacing: 4px; transform: rotate(-15deg); display: inline-block; font-family: 'Oswald', sans-serif; opacity: 0.8; border-radius: 4px; font-size: 12px;
         }
 
         ::-webkit-scrollbar { width: 8px; }
@@ -160,108 +127,56 @@
         ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
 
         .hover-glow:hover {
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
-            border-color: rgba(0, 240, 255, 0.5);
-            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15); border-color: rgba(0, 240, 255, 0.5); transition: all 0.3s ease;
         }
         
         .map-marker {
-            position: absolute; width: 12px; height: 12px;
-            background: rgba(255, 59, 59, 0.8); border-radius: 50%;
-            transform: translate(-50%, -50%);
+            position: absolute; width: 12px; height: 12px; background: rgba(255, 59, 59, 0.8); border-radius: 50%; transform: translate(-50%, -50%);
         }
         .map-marker::after {
-            content: ''; position: absolute; top: -6px; left: -6px;
-            width: 24px; height: 24px; border: 1px solid #ff3b3b;
-            border-radius: 50%; animation: ripple 2s infinite; opacity: 0;
+            content: ''; position: absolute; top: -6px; left: -6px; width: 24px; height: 24px; border: 1px solid #ff3b3b; border-radius: 50%; animation: ripple 2s infinite; opacity: 0;
         }
         @keyframes ripple {
-            0% { transform: scale(0.8); opacity: 1; }
-            100% { transform: scale(2.5); opacity: 0; }
+            0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(2.5); opacity: 0; }
         }
 
-        /* Redacted Text */
         .redacted {
-            background-color: #1a1f2c; color: transparent;
-            padding: 0 4px; margin: 0 2px; user-select: none;
-            border-radius: 2px;
+            background-color: #1a1f2c; color: transparent; padding: 0 4px; margin: 0 2px; user-select: none; border-radius: 2px;
         }
 
-        /* Radar Animation */
-        .radar-container {
-            position: relative; width: 200px; height: 200px;
-            border-radius: 50%; border: 2px solid rgba(0, 240, 255, 0.3);
-            overflow: hidden;
-        }
-        .radar-sweep {
-            position: absolute; top: 50%; left: 50%;
-            width: 50%; height: 2px;
-            background: linear-gradient(to right, rgba(0, 240, 255, 0.8), transparent);
-            transform-origin: left center;
-            animation: radar-sweep 4s infinite linear;
-        }
-        @keyframes radar-sweep {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .radar-blip {
-            position: absolute; width: 6px; height: 6px;
-            background: #39ff14; border-radius: 50%;
-            box-shadow: 0 0 10px #39ff14;
-        }
+        .radar-container { position: relative; width: 200px; height: 200px; border-radius: 50%; border: 2px solid rgba(0, 240, 255, 0.3); overflow: hidden; }
+        .radar-sweep { position: absolute; top: 50%; left: 50%; width: 50%; height: 2px; background: linear-gradient(to right, rgba(0, 240, 255, 0.8), transparent); transform-origin: left center; animation: radar-sweep 4s infinite linear; }
+        @keyframes radar-sweep { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .radar-blip { position: absolute; width: 6px; height: 6px; background: #39ff14; border-radius: 50%; box-shadow: 0 0 10px #39ff14; }
 
-        /* Face Scan Box */
-        .face-scan-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; border: 2px solid rgba(0, 240, 255, 0.3);
-            transition: border-color 0.3s;
-        }
-        .face-corner {
-            position: absolute; width: 20px; height: 20px;
-            border-color: #00f0ff; border-style: solid; border-width: 0;
-        }
+        .face-scan-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; border: 2px solid rgba(0, 240, 255, 0.3); transition: border-color 0.3s; }
+        .face-corner { position: absolute; width: 20px; height: 20px; border-color: #00f0ff; border-style: solid; border-width: 0; }
         .fc-tl { top: 15%; left: 15%; border-top-width: 3px; border-left-width: 3px; }
         .fc-tr { top: 15%; right: 15%; border-top-width: 3px; border-right-width: 3px; }
         .fc-bl { bottom: 15%; left: 15%; border-bottom-width: 3px; border-left-width: 3px; }
         .fc-br { bottom: 15%; right: 15%; border-bottom-width: 3px; border-right-width: 3px; }
+        .face-crosshair-h { position: absolute; top: 50%; left: 15%; right: 15%; height: 1px; background: rgba(0, 240, 255, 0.5); box-shadow: 0 0 8px #00f0ff; transition: all 0.5s; }
+        .face-crosshair-v { position: absolute; left: 50%; top: 15%; bottom: 15%; width: 1px; background: rgba(0, 240, 255, 0.5); box-shadow: 0 0 8px #00f0ff; transition: all 0.5s; }
 
-        .face-crosshair-h {
-            position: absolute; top: 50%; left: 15%; right: 15%; height: 1px;
-            background: rgba(0, 240, 255, 0.5); box-shadow: 0 0 8px #00f0ff;
-            transition: all 0.5s;
-        }
-        .face-crosshair-v {
-            position: absolute; left: 50%; top: 15%; bottom: 15%; width: 1px;
-            background: rgba(0, 240, 255, 0.5); box-shadow: 0 0 8px #00f0ff;
-            transition: all 0.5s;
-        }
-
-        /* Nav Link Active State */
-        .nav-link.active {
-            color: #00f0ff;
-            border-bottom: 2px solid #00f0ff;
-        }
+        .nav-link.active { color: #00f0ff; border-bottom: 2px solid #00f0ff; }
+        .nav-link.active-mobile { background-color: rgba(0, 240, 255, 0.1); color: #00f0ff; border-left: 4px solid #00f0ff; }
         
-        /* Camera video styling */
-        #camera-feed {
-            width: 100%; height: 100%; object-fit: cover;
-            transform: scaleX(-1); /* Mirror the selfie cam */
-        }
+        #camera-feed { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     </style>
 </head>
 <body class="text-gray-300 font-mono scanlines grid-bg">
 
-    <!-- Boot Sequence Loader -->
     <div id="loader">
         <div class="text-sib-gold font-display text-3xl tracking-widest mb-4">SIB</div>
-        <div class="loader-text" id="loader-text">INITIALIZING SECURE CONNECTION...</div>
+        <div class="loader-text" id="loader-text">VERIFYING BIO-METRICS...</div>
         <div class="loader-bar"></div>
     </div>
 
-    <!-- Header / Nav -->
+    <!-- Responsive Header -->
     <header class="border-b border-sib-gray/50 bg-sib-dark/90 backdrop-blur-sm sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center text-xs sm:text-sm">
-            <div class="flex items-center space-x-4 cursor-pointer" onclick="showPage('command-center')">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center text-xs sm:text-sm relative">
+            <!-- Logo -->
+            <div class="flex items-center space-x-4 cursor-pointer z-10" onclick="showPage('command-center')">
                 <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-sib-gold">
                     <path d="M50 5 L90 25 V75 L50 95 L10 75 V25 Z" stroke="currentColor" stroke-width="3" fill="#0a1120"/>
                     <path d="M30 40 H50 V50 H40 V60 H50 V70 H30" stroke="currentColor" stroke-width="4"/>
@@ -270,23 +185,54 @@
                 </svg>
                 <div class="hidden sm:block">
                     <h1 class="font-display font-bold text-white tracking-wider text-base">STRATEGIC INTELLIGENCE BUREAU</h1>
-                    <p class="text-sib-gold/70 text-[10px] tracking-[0.3em] -mt-1">// SECURE NETWORK ACCESS</p>
+                    <p class="text-sib-gold/70 text-[10px] tracking-[0.3em] -mt-1">// AGENT ERVIN REGASPI</p>
+                </div>
+                <div class="sm:hidden">
+                    <h1 class="font-display font-bold text-white tracking-wider text-sm">SIB</h1>
                 </div>
             </div>
-            <nav class="flex items-center space-x-2 sm:space-x-6">
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-2 sm:space-x-6">
                 <button onclick="showPage('command-center')" class="nav-link active hover:text-sib-cyan transition-colors">COMMAND</button>
-                <button onclick="showPage('archive')" class="nav-link hover:text-sib-cyan transition-colors hidden md:block">ARCHIVE</button>
-                <button onclick="showPage('achievements')" class="nav-link hover:text-sib-cyan transition-colors hidden md:block">AWARDS</button>
+                <button onclick="showPage('mission')" class="nav-link hover:text-sib-cyan transition-colors">MISSION</button>
+                <button onclick="showPage('roster')" class="nav-link hover:text-sib-cyan transition-colors">ROSTER</button>
+                <button onclick="showPage('archive')" class="nav-link hover:text-sib-cyan transition-colors">ARCHIVE</button>
+                <button onclick="showPage('achievements')" class="nav-link hover:text-sib-cyan transition-colors">AWARDS</button>
                 <button onclick="showPage('toolkit')" class="nav-link hover:text-sib-cyan transition-colors">TOOLKIT</button>
                 <div class="flex items-center space-x-2 border border-sib-gray px-3 py-1 bg-sib-navy">
                     <div class="pulse-dot"></div>
                     <span class="text-sib-red text-[10px] font-bold">SECURE</span>
                 </div>
             </nav>
+
+            <!-- Mobile Menu Button & Secure Icon -->
+            <div class="md:hidden flex items-center space-x-4 z-10">
+                <div class="flex items-center space-x-2 border border-sib-gray px-2 py-1 bg-sib-navy">
+                    <div class="pulse-dot" style="width: 6px; height: 6px;"></div>
+                    <span class="text-sib-red text-[9px] font-bold">SECURE</span>
+                </div>
+                <button id="menu-btn" class="text-sib-cyan focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden absolute top-full left-0 right-0 bg-sib-navy/95 backdrop-blur-md border-b border-sib-gray flex flex-col py-4 px-6 space-y-4 text-sm">
+                <button onclick="showPage('command-center')" class="nav-link-m active-mobile text-left py-2 text-gray-300 hover:text-sib-cyan transition-colors">COMMAND CENTER</button>
+                <button onclick="showPage('mission')" class="nav-link-m text-left py-2 text-gray-300 hover:text-sib-cyan transition-colors">ACTIVE MISSION</button>
+                <button onclick="showPage('roster')" class="nav-link-m text-left py-2 text-gray-300 hover:text-sib-cyan transition-colors">AGENT ROSTER</button>
+                <button onclick="showPage('archive')" class="nav-link-m text-left py-2 text-gray-300 hover:text-sib-cyan transition-colors">BUREAU ARCHIVE</button>
+                <button onclick="showPage('achievements')" class="nav-link-m text-left py-2 text-gray-300 hover:text-sib-cyan transition-colors">AWARDS</button>
+                <button onclick="showPage('toolkit')" class="nav-link-m text-left py-2 text-gray-300 hover:text-sib-cyan transition-colors">TACTICAL TOOLKIT</button>
+            </div>
         </div>
     </header>
 
-    <!-- Main Content Area -->
     <main class="relative">
 
         <!-- ================= PAGE 1: COMMAND CENTER ================= -->
@@ -296,7 +242,7 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-sib-dark via-transparent to-transparent z-10"></div>
                 
                 <div class="relative z-20 text-center px-4">
-                    <p class="text-sib-cyan text-sm tracking-[0.5em] mb-4 opacity-70">// CLASSIFIED ACCESS LEVEL 03</p>
+                    <p class="text-sib-gold text-sm tracking-[0.5em] mb-4 opacity-90 font-display">// WELCOME BACK, AGENT ERVIN</p>
                     <h2 class="font-display font-bold text-5xl sm:text-7xl md:text-8xl text-white tracking-tight glitch mb-6" data-text="STRATEGIC INTELLIGENCE">
                         STRATEGIC INTELLIGENCE
                     </h2>
@@ -306,8 +252,8 @@
                         <div class="h-[1px] bg-sib-gold/30 flex-grow"></div>
                     </div>
                     <p class="max-w-xl mx-auto text-gray-400 mb-10 text-sm sm:text-base leading-relaxed">
-                        Operating beyond jurisdiction, above clearance, and outside the public record. 
-                        We are the silent shield guarding national interests in the digital and physical theater.
+                        The system recognizes your clearance. The Bureau awaits your command.
+                        Operating beyond jurisdiction, we are the silent shield guarding the theater.
                     </p>
                     <button onclick="showPage('toolkit')" class="group relative px-8 py-3 bg-transparent border border-sib-cyan text-sib-cyan hover:bg-sib-cyan hover:text-sib-dark transition-colors duration-300 text-sm tracking-widest">
                         <span class="relative z-10">ACCESS TACTICAL TOOLKIT</span>
@@ -360,16 +306,12 @@
                                 <span>NEURAL PATTERN</span>
                                 <span class="text-green-500">STABLE</span>
                             </div>
-                            <div class="w-full bg-sib-gray h-1 mb-3">
-                                <div class="bg-green-500 h-1" style="width: 78%"></div>
-                            </div>
+                            <div class="w-full bg-sib-gray h-1 mb-3"><div class="bg-green-500 h-1" style="width: 78%"></div></div>
                             <div class="flex justify-between text-[11px] text-gray-400 mb-1">
                                 <span>SYNTHETIC DETECTION</span>
                                 <span class="text-green-500">HUMAN</span>
                             </div>
-                            <div class="w-full bg-sib-gray h-1">
-                                <div class="bg-green-500 h-1" style="width: 98%"></div>
-                            </div>
+                            <div class="w-full bg-sib-gray h-1"><div class="bg-green-500 h-1" style="width: 98%"></div></div>
                         </div>
 
                         <button onclick="showPage('achievements')" class="text-[11px] text-sib-cyan border-b border-dashed border-sib-cyan hover:text-white hover:border-white transition-colors">
@@ -431,7 +373,141 @@
             </section>
         </div>
 
-        <!-- ================= PAGE 2: BUREAU ARCHIVE ================= -->
+        <!-- ================= PAGE 2: CURRENT MISSION ================= -->
+        <div id="page-mission" class="page">
+            <section class="relative py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+                <div class="flex items-center space-x-4 mb-12">
+                    <div class="w-2 h-8 bg-sib-red"></div>
+                    <h3 class="font-display text-2xl sm:text-3xl text-white tracking-wider">ACTIVE MISSION DATA</h3>
+                    <div class="flex-grow border-t border-dashed border-sib-gray/30"></div>
+                    <span class="text-[10px] text-sib-red">// PRIORITY: ALPHA</span>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-sib-navy/40 border border-sib-gray p-6 md:p-8 relative hover-glow">
+                        <div class="absolute top-4 right-4 z-10"><div class="stamp">CLASSIFIED</div></div>
+                        <p class="text-sib-gold text-xs tracking-widest mb-2">OPERATION CODENAME</p>
+                        <h4 class="text-white font-display text-4xl tracking-wider mb-6">BLACKOUT</h4>
+                        
+                        <div class="space-y-4 text-xs text-gray-400 leading-relaxed font-mono mb-8">
+                            <p>
+                                Agent F-IoT-12573 (Regaspi) is tasked with infiltrating the <span class="redacted">██████████</span> compound located in the <span class="redacted">█████</span> sector. 
+                                Primary objective is the retrieval of the "SENTIENT VEIL" hard drive and the elimination of the target code-named "THE GHOST".
+                            </p>
+                            <p>
+                                Rules of Engagement: Total deniability. If compromised, the Bureau will disavow all knowledge of this operation. 
+                                Lethal force is authorized. Extraction point is Grid Reference <span class="text-sib-cyan">48.8566° N, 2.3522° E</span>.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 border-t border-sib-gray pt-6">
+                            <div>
+                                <p class="text-[10px] text-gray-500 mb-1">OBJECTIVE STATUS</p>
+                                <ul class="text-xs space-y-2 text-gray-400">
+                                    <li class="flex items-center gap-2"><span class="text-green-500">[X]</span> Infiltrate Outer Perimeter</li>
+                                    <li class="flex items-center gap-2"><span class="text-green-500">[X]</span> Disable Security Grid</li>
+                                    <li class="flex items-center gap-2"><span class="text-yellow-500">[!]</span> Retrieve Hard Drive</li>
+                                    <li class="flex items-center gap-2"><span class="text-red-500">[ ]</span> Neutralize Target</li>
+                                    <li class="flex items-center gap-2"><span class="text-red-500">[ ]</span> Reach Extraction</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 mb-1">ENVIRONMENT</p>
+                                <div class="text-xs space-y-2 text-gray-400">
+                                    <p>TIME: <span class="text-white">02:15 AM Local</span></p>
+                                    <p>WEATHER: <span class="text-white">Heavy Rain</span></p>
+                                    <p>VISIBILITY: <span class="text-white">Low</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="bg-sib-navy/40 border border-sib-red p-6 text-center">
+                            <p class="text-sib-red text-xs tracking-widest mb-4">EXTRACTION COUNTDOWN</p>
+                            <div id="countdown-timer" class="font-display text-5xl text-white tracking-wider">
+                                00:00:00
+                            </div>
+                            <p class="text-[10px] text-gray-500 mt-4">FAILURE TO EXTRACT WILL RESULT IN MISSION ABORT</p>
+                        </div>
+
+                        <div class="bg-sib-navy/40 border border-sib-gray p-6">
+                            <p class="text-sib-cyan text-xs tracking-widest mb-4">TARGET DOSSIER</p>
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-sib-gray border border-sib-red flex items-center justify-center text-sib-red text-2xl font-display">?</div>
+                                <div>
+                                    <p class="text-white font-display text-lg">THE GHOST</p>
+                                    <p class="text-[10px] text-gray-500">THREAT LEVEL: EXTREME</p>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-gray-400">Rogue operative. Highly trained in counter-intelligence and hand-to-hand combat. Last seen in the eastern wing of the compound.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 3: AGENT ROSTER ================= -->
+        <div id="page-roster" class="page">
+            <section class="relative py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+                <div class="flex items-center space-x-4 mb-12">
+                    <div class="w-2 h-8 bg-sib-green"></div>
+                    <h3 class="font-display text-2xl sm:text-3xl text-white tracking-wider">FIELD AGENT ROSTER</h3>
+                    <div class="flex-grow border-t border-dashed border-sib-gray/30"></div>
+                    <span class="text-[10px] text-gray-500">// SECURE CONNECTION</span>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-green transition-all cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-sib-green/5 blur-2xl group-hover:bg-sib-green/20 transition-all"></div>
+                        <div class="relative w-24 h-24 mb-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-full h-full object-cover rounded-full border-2 border-sib-green grayscale">
+                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-sib-green rounded-full border-2 border-sib-dark"></div>
+                        </div>
+                        <h4 class="text-white font-display text-lg tracking-wide">NOVA</h4>
+                        <p class="text-[10px] text-gray-500 mb-2">F-IoT-8821</p>
+                        <div class="flex items-center gap-2 text-[10px] text-sib-green mb-4"><div class="pulse-dot-green"></div> ACTIVE</div>
+                        <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: Berlin, DE</p>
+                    </div>
+
+                    <div class="group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-amber transition-all cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-sib-amber/5 blur-2xl group-hover:bg-sib-amber/20 transition-all"></div>
+                        <div class="relative w-24 h-24 mb-4">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-full h-full object-cover rounded-full border-2 border-sib-amber grayscale">
+                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-sib-amber rounded-full border-2 border-sib-dark"></div>
+                        </div>
+                        <h4 class="text-white font-display text-lg tracking-wide">SPECTRE</h4>
+                        <p class="text-[10px] text-gray-500 mb-2">F-IoT-3340</p>
+                        <div class="flex items-center gap-2 text-[10px] text-sib-amber mb-4"><div class="w-2 h-2 bg-sib-amber rounded-full"></div> DARK MODE</div>
+                        <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: [REDACTED]</p>
+                    </div>
+
+                    <div class="group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-sib-red transition-all cursor-pointer relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-sib-red/5 blur-2xl group-hover:bg-sib-red/20 transition-all"></div>
+                        <div class="relative w-24 h-24 mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-full h-full object-cover rounded-full border-2 border-sib-red grayscale">
+                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-sib-red rounded-full border-2 border-sib-dark"></div>
+                        </div>
+                        <h4 class="text-white font-display text-lg tracking-wide">VIPER</h4>
+                        <p class="text-[10px] text-gray-500 mb-2">F-IoT-9912</p>
+                        <div class="flex items-center gap-2 text-[10px] text-sib-red mb-4"><div class="pulse-dot"></div> COMPROMISED</div>
+                        <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: Unknown</p>
+                    </div>
+
+                    <div class="group border border-sib-gray bg-sib-navy/30 p-4 flex flex-col items-center text-center hover:border-gray-500 transition-all cursor-pointer relative overflow-hidden opacity-60">
+                        <div class="relative w-24 h-24 mb-4">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-full h-full object-cover rounded-full border-2 border-gray-500 grayscale">
+                        </div>
+                        <h4 class="text-white font-display text-lg tracking-wide">RAVEN</h4>
+                        <p class="text-[10px] text-gray-500 mb-2">F-IoT-1021</p>
+                        <div class="flex items-center gap-2 text-[10px] text-gray-500 mb-4">KIA</div>
+                        <p class="text-xs text-gray-400 border-t border-sib-gray w-full pt-2 mt-2">LOC: [CLASSIFIED]</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 4: BUREAU ARCHIVE ================= -->
         <div id="page-archive" class="page">
             <section class="relative py-24 px-4 sm:px-8 max-w-5xl mx-auto">
                 <div class="flex items-center space-x-4 mb-12">
@@ -447,7 +523,6 @@
                 </p>
 
                 <div class="space-y-12">
-                    <!-- Timeline Item 1 -->
                     <div class="flex flex-col md:flex-row gap-8 border-b border-sib-gray/20 pb-12">
                         <div class="md:w-1/4">
                             <p class="font-display text-sib-gold text-2xl tracking-wider">1947</p>
@@ -464,7 +539,6 @@
                         </div>
                     </div>
 
-                    <!-- Timeline Item 2 -->
                     <div class="flex flex-col md:flex-row gap-8 border-b border-sib-gray/20 pb-12">
                         <div class="md:w-1/4">
                             <p class="font-display text-sib-gold text-2xl tracking-wider">1969</p>
@@ -481,8 +555,7 @@
                         </div>
                     </div>
 
-                    <!-- Timeline Item 3 -->
-                    <div class="flex flex-col md:flex-row gap-8 border-b border-sib-gray/20 pb-12">
+                    <div class="flex flex-col md:flex-row gap-8">
                         <div class="md:w-1/4">
                             <p class="font-display text-sib-gold text-2xl tracking-wider">2001</p>
                             <p class="text-xs text-gray-500">CLASSIFIED FILE #112</p>
@@ -497,27 +570,11 @@
                             <p class="text-[10px] text-sib-red">// DOCUMENT STATUS: CLASSIFIED</p>
                         </div>
                     </div>
-
-                    <!-- Timeline Item 4 -->
-                    <div class="flex flex-col md:flex-row gap-8">
-                        <div class="md:w-1/4">
-                            <p class="font-display text-sib-gold text-2xl tracking-wider">2024</p>
-                            <p class="text-xs text-gray-500">ACTIVE FILE #891</p>
-                        </div>
-                        <div class="md:w-3/4 bg-sib-navy/30 border border-sib-gray p-6 relative hover-glow border-sib-cyan/30">
-                            <div class="absolute -left-2 top-6 w-4 h-4 bg-sib-dark border-2 border-sib-cyan hidden md:block"></div>
-                            <h4 class="text-sib-cyan font-display text-xl mb-3 tracking-wide">PROJECT: SENTIENT VEIL</h4>
-                            <p class="text-xs text-gray-400 leading-relaxed mb-4">
-                                Current ongoing operation involving AI-driven predictive threat modeling. Agent F-IoT-12573 (Regaspi) is actively assigned to this initiative.
-                            </p>
-                            <p class="text-[10px] text-sib-cyan">// DOCUMENT STATUS: ACTIVE / LIVE FEED</p>
-                        </div>
-                    </div>
                 </div>
             </section>
         </div>
 
-        <!-- ================= PAGE 3: ACHIEVEMENTS ================= -->
+        <!-- ================= PAGE 5: ACHIEVEMENTS ================= -->
         <div id="page-achievements" class="page">
             <section class="relative py-24 px-4 sm:px-8 max-w-7xl mx-auto">
                 <div class="flex items-center space-x-4 mb-12">
@@ -527,7 +584,6 @@
                     <span class="text-[10px] text-gray-500">// ERVIN REGASPI</span>
                 </div>
 
-                <!-- Stats Grid -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
                     <div class="border border-sib-gray bg-sib-navy/40 p-6 text-center">
                         <p class="font-display text-4xl text-sib-cyan font-bold">42</p>
@@ -547,9 +603,7 @@
                     </div>
                 </div>
 
-                <!-- Medals Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Medal 1 -->
                     <div class="group border border-sib-gray bg-sib-navy/30 p-6 flex items-center space-x-6 hover:border-sib-gold transition-all cursor-pointer">
                         <div class="flex-shrink-0">
                             <svg width="60" height="60" viewBox="0 0 100 100" class="text-sib-gold">
@@ -565,8 +619,6 @@
                             <p class="text-xs text-gray-400">Awarded for conspicuous gallantry during Operation Silent Echo.</p>
                         </div>
                     </div>
-
-                    <!-- Medal 2 -->
                     <div class="group border border-sib-gray bg-sib-navy/30 p-6 flex items-center space-x-6 hover:border-sib-cyan transition-all cursor-pointer">
                         <div class="flex-shrink-0">
                             <svg width="60" height="60" viewBox="0 0 100 100" class="text-sib-cyan">
@@ -581,8 +633,6 @@
                             <p class="text-xs text-gray-400">Successfully neutralized the 'Black ICE' network intrusion.</p>
                         </div>
                     </div>
-
-                    <!-- Medal 3 -->
                     <div class="group border border-sib-gray bg-sib-navy/30 p-6 flex items-center space-x-6 hover:border-sib-red transition-all cursor-pointer">
                         <div class="flex-shrink-0">
                             <svg width="60" height="60" viewBox="0 0 100 100" class="text-sib-red">
@@ -597,27 +647,11 @@
                             <p class="text-xs text-gray-400">For services rendered in highly deniable combat zones.</p>
                         </div>
                     </div>
-
-                    <!-- Medal 4 -->
-                    <div class="group border border-sib-gray bg-sib-navy/30 p-6 flex items-center space-x-6 hover:border-sib-green transition-all cursor-pointer">
-                        <div class="flex-shrink-0">
-                            <svg width="60" height="60" viewBox="0 0 100 100" class="text-sib-green">
-                                <polygon points="50,10 90,30 90,70 50,90 10,70 10,30" stroke="currentColor" stroke-width="2" fill="none" />
-                                <polygon points="50,25 75,40 75,60 50,75 25,60 25,40" fill="currentColor" opacity="0.2" />
-                                <text x="50" y="55" font-family="Oswald" font-size="14" fill="currentColor" text-anchor="middle">V</text>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-display text-lg tracking-wide">SHIELD OF VENGEANCE</h4>
-                            <p class="text-[10px] text-sib-green mb-1">SPEC OPS</p>
-                            <p class="text-xs text-gray-400">Recovery of compromised assets under extreme duress.</p>
-                        </div>
-                    </div>
                 </div>
             </section>
         </div>
 
-        <!-- ================= PAGE 4: TACTICAL TOOLKIT ================= -->
+        <!-- ================= PAGE 6: TACTICAL TOOLKIT ================= -->
         <div id="page-toolkit" class="page">
             <section class="relative py-24 px-4 sm:px-8 max-w-7xl mx-auto">
                 <div class="flex items-center space-x-4 mb-12">
@@ -627,100 +661,125 @@
                     <span class="text-[10px] text-sib-cyan">// AGENT APP v3.1</span>
                 </div>
 
-                <div class="grid lg:grid-cols-2 gap-8">
-                    
-                    <!-- Face Recognition App -->
-                    <div class="border border-sib-gray bg-sib-navy/40 p-6 relative">
-                        <div class="flex justify-between items-center mb-6 border-b border-sib-gray pb-3">
-                            <h4 class="text-white font-display text-xl tracking-wide flex items-center gap-2">
-                                <span class="text-sib-cyan">●</span> FACIAL RECOGNITION
-                            </h4>
-                            <span class="text-[10px] text-gray-500">SCAN ID: 9921-A</span>
-                        </div>
-                        
-                        <!-- Camera Feed Container -->
-                        <div class="relative aspect-[3/4] sm:aspect-video bg-black border border-sib-gray overflow-hidden mb-4">
-                            <video id="camera-feed" autoplay playsinline muted></video>
-                            
-                            <div class="face-scan-overlay" id="face-overlay">
-                                <div class="face-corner fc-tl"></div>
-                                <div class="face-corner fc-tr"></div>
-                                <div class="face-corner fc-bl"></div>
-                                <div class="face-corner fc-br"></div>
-                                <div class="face-crosshair-h"></div>
-                                <div class="face-crosshair-v"></div>
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div className="space-y-8">
+                        <div class="border border-sib-gray bg-sib-navy/40 p-6 relative">
+                            <div class="flex justify-between items-center mb-6 border-b border-sib-gray pb-3">
+                                <h4 class="text-white font-display text-xl tracking-wide flex items-center gap-2">
+                                    <span class="text-sib-cyan">●</span> FACIAL RECOGNITION
+                                </h4>
                             </div>
-
-                            <div class="absolute bottom-2 left-2 right-2 flex justify-between text-[10px] text-sib-cyan bg-black/70 p-1">
-                                <span id="face-status">CAMERA OFFLINE</span>
-                                <span>RES: AUTO // 60FPS</span>
+                            <div class="relative aspect-[3/4] sm:aspect-video bg-black border border-sib-gray overflow-hidden mb-4">
+                                <video id="camera-feed" autoplay playsinline muted></video>
+                                <div class="face-scan-overlay" id="face-overlay">
+                                    <div class="face-corner fc-tl"></div><div class="face-corner fc-tr"></div>
+                                    <div class="face-corner fc-bl"></div><div class="face-corner fc-br"></div>
+                                    <div class="face-crosshair-h"></div><div class="face-crosshair-v"></div>
+                                </div>
+                                <div class="absolute bottom-2 left-2 right-2 flex justify-between text-[10px] text-sib-cyan bg-black/70 p-1">
+                                    <span id="face-status">CAMERA OFFLINE</span>
+                                    <span>RES: AUTO // 60FPS</span>
+                                </div>
+                            </div>
+                            <button id="scan-btn" class="w-full py-3 border border-sib-cyan text-sib-cyan hover:bg-sib-cyan hover:text-sib-dark transition-colors text-sm tracking-widest">
+                                ACTIVATE CAMERA
+                            </button>
+                            <div class="mt-4 text-[11px] font-mono space-y-1 text-gray-400">
+                                <div class="flex justify-between"><span>TARGET:</span> <span id="match-name" class="text-white">UNKNOWN</span></div>
+                                <div class="flex justify-between"><span>MATCH:</span> <span id="match-prob" class="text-white">0.00%</span></div>
                             </div>
                         </div>
 
-                        <button id="scan-btn" class="w-full py-3 border border-sib-cyan text-sib-cyan hover:bg-sib-cyan hover:text-sib-dark transition-colors text-sm tracking-widest">
-                            ACTIVATE CAMERA
-                        </button>
-
-                        <div class="mt-4 text-[11px] font-mono space-y-1 text-gray-400">
-                            <div class="flex justify-between"><span>TARGET:</span> <span id="match-name" class="text-white">UNKNOWN</span></div>
-                            <div class="flex justify-between"><span>MATCH PROBABILITY:</span> <span id="match-prob" class="text-white">0.00%</span></div>
-                            <div class="flex justify-between"><span>THREAT LEVEL:</span> <span id="match-threat" class="text-white">N/A</span></div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col gap-8">
-                        <!-- Secure Comms App -->
                         <div class="border border-sib-gray bg-sib-navy/40 p-6">
                             <div class="flex justify-between items-center mb-6 border-b border-sib-gray pb-3">
                                 <h4 class="text-white font-display text-xl tracking-wide flex items-center gap-2">
-                                    <span class="text-sib-green">●</span> SECURE COMMS ENCRYPTOR
+                                    <span class="text-sib-amber">●</span> CRYPTO BRUTE-FORCE
                                 </h4>
                             </div>
-                            
+                            <input type="text" id="hash-input" value="a83jf8s9df73jhf8" class="w-full bg-sib-dark/80 border border-sib-gray p-3 text-xs text-white focus:outline-none focus:border-sib-amber mb-3" placeholder="Enter hash...">
+                            <button id="crack-btn" class="w-full py-3 border border-sib-amber text-sib-amber hover:bg-sib-amber hover:text-sib-dark transition-colors text-sm tracking-widest mb-4">
+                                INITIATE CRACK
+                            </button>
+                            <div class="bg-black/50 border border-sib-amber/30 p-3 text-xs text-amber-400 break-all min-h-[80px] font-mono flex items-center justify-center" id="crack-output">
+                                // AWAITING HASH INPUT...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="space-y-8">
+                        <div class="border border-sib-gray bg-sib-navy/40 p-6">
+                            <div class="flex justify-between items-center mb-6 border-b border-sib-gray pb-3">
+                                <h4 class="text-white font-display text-xl tracking-wide flex items-center gap-2">
+                                    <span class="text-sib-green">●</span> DRONE UPLINK
+                                </h4>
+                                <span class="text-[10px] text-sib-green">LIVE FEED</span>
+                            </div>
+                            <div class="relative aspect-video bg-black border border-sib-gray overflow-hidden mb-4">
+                                <img src="https://images.unsplash.com/photo-1473625247510-6ceb4154cbed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Drone Feed" class="w-full h-full object-cover grayscale-[50%] opacity-80">
+                                <div class="absolute inset-0 pointer-events-none">
+                                    <div class="absolute top-2 left-2 text-[10px] text-sib-green font-mono">ALT: 420M</div>
+                                    <div class="absolute top-2 right-2 text-[10px] text-sib-green font-mono">SPD: 45KMH</div>
+                                    <div class="absolute bottom-2 left-2 text-[10px] text-sib-green font-mono">BAT: 87%</div>
+                                    <div class="absolute bottom-2 right-2 text-[10px] text-sib-red font-mono flex items-center gap-1"><div class="w-2 h-2 bg-sib-red rounded-full"></div> REC</div>
+                                    <div class="absolute top-1/2 left-1/2 w-16 h-16 -translate-x-1/2 -translate-y-1/2 border border-sib-green/50">
+                                        <div class="absolute top-0 left-1/2 w-[1px] h-full bg-sib-green/50 -translate-x-1/2"></div>
+                                        <div class="absolute top-1/2 left-0 h-[1px] w-full bg-sib-green/50 -translate-y-1/2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 text-[10px] font-mono text-center">
+                                <button class="border border-sib-gray py-1 text-gray-400 hover:border-sib-green hover:text-sib-green">SCAN</button>
+                                <button class="border border-sib-gray py-1 text-gray-400 hover:border-sib-green hover:text-sib-green">ZOOM</button>
+                                <button class="border border-sib-gray py-1 text-gray-400 hover:border-sib-green hover:text-sib-green">RTB</button>
+                            </div>
+                        </div>
+
+                        <div class="border border-sib-gray bg-sib-navy/40 p-6">
+                            <div class="flex justify-between items-center mb-6 border-b border-sib-gray pb-3">
+                                <h4 class="text-white font-display text-xl tracking-wide flex items-center gap-2">
+                                    <span class="text-sib-green">●</span> SECURE COMMS
+                                </h4>
+                            </div>
                             <textarea id="comms-input" class="w-full bg-sib-dark/80 border border-sib-gray p-3 text-xs text-white focus:outline-none focus:border-sib-green resize-none mb-3" rows="3" placeholder="Type message to encrypt..."></textarea>
-                            
                             <div class="flex gap-2 mb-3">
                                 <button id="encrypt-btn" class="flex-1 py-2 border border-sib-green text-sib-green hover:bg-sib-green hover:text-sib-dark transition-colors text-xs tracking-widest">ENCRYPT</button>
                                 <button id="decrypt-btn" class="flex-1 py-2 border border-sib-gray text-gray-400 hover:bg-sib-gray transition-colors text-xs tracking-widest">DECRYPT</button>
                             </div>
-
                             <div class="bg-black/50 border border-sib-green/30 p-3 text-xs text-green-400 break-all min-h-[60px] font-mono" id="comms-output">
                                 // AWAITING TRANSMISSION...
                             </div>
                         </div>
+                    </div>
 
-                        <!-- GPS Radar App -->
-                        <div class="border border-sib-gray bg-sib-navy/40 p-6 flex-grow">
-                            <div class="flex justify-between items-center mb-6 border-b border-sib-gray pb-3">
-                                <h4 class="text-white font-display text-xl tracking-wide flex items-center gap-2">
-                                    <span class="text-sib-red">●</span> GPS TRACKING RADAR
-                                </h4>
+                    <div class="border border-sib-gray bg-sib-navy/40 p-6">
+                        <div class="flex justify-between items-center mb-6 border-b border-sib-gray pb-3">
+                            <h4 class="text-white font-display text-xl tracking-wide flex items-center gap-2">
+                                <span class="text-sib-red">●</span> GPS TRACKING RADAR
+                            </h4>
+                        </div>
+                        <div class="flex flex-col items-center gap-6">
+                            <div class="radar-container mt-4">
+                                <div class="radar-sweep"></div>
+                                <div class="radar-blip" style="top: 40%; left: 60%;"></div>
+                                <div class="radar-blip" style="top: 70%; left: 30%;"></div>
+                                <div class="radar-blip" style="top: 20%; left: 45%;"></div>
                             </div>
-
-                            <div class="flex flex-col md:flex-row items-center gap-6">
-                                <div class="radar-container">
-                                    <div class="radar-sweep"></div>
-                                    <div class="radar-blip" style="top: 40%; left: 60%;"></div>
-                                    <div class="radar-blip" style="top: 70%; left: 30%;"></div>
-                                    <div class="radar-blip" style="top: 20%; left: 45%;"></div>
+                            <div class="text-xs font-mono space-y-3 w-full">
+                                <div class="flex justify-between border-b border-sib-gray pb-2">
+                                    <span class="text-gray-400">SECTOR:</span>
+                                    <span class="text-white">7-B / GRID 4</span>
                                 </div>
-                                <div class="text-xs font-mono space-y-3 flex-grow w-full">
-                                    <div class="flex justify-between border-b border-sib-gray pb-2">
-                                        <span class="text-gray-400">SECTOR:</span>
-                                        <span class="text-white">7-B / GRID 4</span>
-                                    </div>
-                                    <div class="flex justify-between border-b border-sib-gray pb-2">
-                                        <span class="text-gray-400">TARGETS:</span>
-                                        <span class="text-sib-red">3 ACTIVE</span>
-                                    </div>
-                                    <div class="flex justify-between border-b border-sib-gray pb-2">
-                                        <span class="text-gray-400">SIGNAL:</span>
-                                        <span class="text-sib-green">STRONG</span>
-                                    </div>
-                                    <div class="flex justify-between">
-                                        <span class="text-gray-400">PING:</span>
-                                        <span class="text-white" id="ping-time">--ms</span>
-                                    </div>
+                                <div class="flex justify-between border-b border-sib-gray pb-2">
+                                    <span class="text-gray-400">TARGETS:</span>
+                                    <span class="text-sib-red">3 ACTIVE</span>
+                                </div>
+                                <div class="flex justify-between border-b border-sib-gray pb-2">
+                                    <span class="text-gray-400">SIGNAL:</span>
+                                    <span class="text-sib-green">STRONG</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">PING:</span>
+                                    <span class="text-white" id="ping-time">--ms</span>
                                 </div>
                             </div>
                         </div>
@@ -731,7 +790,6 @@
 
     </main>
 
-    <!-- Secure Terminal / Access Footer -->
     <footer class="relative py-24 px-4 sm:px-8 max-w-7xl mx-auto mt-12">
         <div class="bg-black/60 border border-sib-gray p-6 md:p-12">
             <div class="flex flex-col md:flex-row justify-between items-start gap-8">
@@ -747,7 +805,6 @@
                         <p>SESSION: web-6a712993-afa9-40eb-92d4-f778da26afe1</p>
                     </div>
                 </div>
-                
                 <div class="w-full md:w-80 border-l-0 md:border-l border-t md:border-t-0 border-sib-gray/50 pt-6 md:pt-0 md:pl-8">
                     <p class="text-sib-gold text-xs mb-4 tracking-widest">SYSTEM LOGOUT</p>
                     <div class="space-y-3 font-mono text-xs">
@@ -769,283 +826,158 @@
     </footer>
 
     <script>
-        // ---- Boot Sequence ----
+        // Boot Sequence
         window.addEventListener('load', () => {
             const loader = document.getElementById('loader');
             const loaderText = document.getElementById('loader-text');
             const messages = [
-                "BYPASSING FIREWALL...",
-                "DECRYPTING ASSETS...",
-                "ESTABLISHING SECURE TUNNEL...",
+                "VERIFYING BIO-METRICS...",
+                "MATCH FOUND: ERVIN REGASPI",
+                "WELCOME BACK, AGENT.",
                 "ACCESS GRANTED."
             ];
             let i = 0;
             const interval = setInterval(() => {
-                if (i < messages.length) {
-                    loaderText.textContent = messages[i];
-                    i++;
-                } else {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        loader.classList.add('hidden');
-                    }, 500);
-                }
-            }, 600);
+                if (i < messages.length) { loaderText.textContent = messages[i]; i++; } 
+                else { clearInterval(interval); setTimeout(() => { loader.classList.add('hidden'); }, 600); }
+            }, 700);
         });
 
-        // ---- SPA Navigation ----
+        // SPA Navigation
         let cameraStream = null;
-
         function showPage(pageId) {
-            // Hide all pages
-            document.querySelectorAll('.page').forEach(p => {
-                p.classList.remove('active');
-            });
-            // Show target page
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             const target = document.getElementById(`page-${pageId}`);
-            if (target) {
-                target.classList.add('active');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-            // Update Nav active state
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
-            });
+            // Update Desktop Nav Active State
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
             const activeLink = document.querySelector(`.nav-link[onclick="showPage('${pageId}')"]`);
             if (activeLink) activeLink.classList.add('active');
 
-            // Stop camera if navigating away from toolkit
-            if (pageId !== 'toolkit' && cameraStream) {
-                stopCamera();
-            }
+            // Update Mobile Nav Active State
+            document.querySelectorAll('.nav-link-m').forEach(link => link.classList.remove('active-mobile'));
+            const activeLinkM = document.querySelector(`.nav-link-m[onclick="showPage('${pageId}')"]`);
+            if (activeLinkM) activeLinkM.classList.add('active-mobile');
+
+            // Close mobile menu on navigation
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            if (pageId !== 'toolkit' && cameraStream) stopCamera();
         }
 
-        // ---- Particle Canvas ----
+        // Mobile Menu Toggle
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Particle Canvas
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
-        let particles = [];
-        let mouse = { x: null, y: null, radius: 150 };
-
-        function setCanvasSize() {
-            canvas.width = canvas.offsetWidth;
-            canvas.height = canvas.offsetHeight;
-        }
+        let particles = []; let mouse = { x: null, y: null, radius: 150 };
+        function setCanvasSize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
         setCanvasSize();
-        
-        window.addEventListener('resize', () => {
-            setCanvasSize();
-            initParticles();
-        });
+        window.addEventListener('resize', () => { setCanvasSize(); initParticles(); });
 
         class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 1.5 + 0.5;
-                this.speedX = Math.random() * 0.5 - 0.25;
-                this.speedY = Math.random() * 0.5 - 0.25;
-            }
+            constructor() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; this.size = Math.random() * 1.5 + 0.5; this.speedX = Math.random() * 0.5 - 0.25; this.speedY = Math.random() * 0.5 - 0.25; }
             update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
+                this.x += this.speedX; this.y += this.speedY;
                 if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
                 if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-
-                if (mouse.x !== null) {
-                    let dx = mouse.x - this.x;
-                    let dy = mouse.y - this.y;
-                    let dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < mouse.radius) {
-                        let force = (mouse.radius - dist) / mouse.radius;
-                        this.x -= dx / dist * force * 2;
-                        this.y -= dy / dist * force * 2;
-                    }
-                }
+                if (mouse.x !== null) { let dx = mouse.x - this.x; let dy = mouse.y - this.y; let dist = Math.sqrt(dx * dx + dy * dy); if (dist < mouse.radius) { let force = (mouse.radius - dist) / mouse.radius; this.x -= dx / dist * force * 2; this.y -= dy / dist * force * 2; } }
             }
-            draw() {
-                ctx.fillStyle = 'rgba(0, 240, 255, 0.6)';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
+            draw() { ctx.fillStyle = 'rgba(0, 240, 255, 0.6)'; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
         }
-
-        function initParticles() {
-            particles = [];
-            let count = Math.min(80, Math.floor(canvas.width * canvas.height / 15000));
-            for (let i = 0; i < count; i++) {
-                particles.push(new Particle());
-            }
-        }
+        function initParticles() { particles = []; let count = Math.min(80, Math.floor(canvas.width * canvas.height / 15000)); for (let i = 0; i < count; i++) particles.push(new Particle()); }
         initParticles();
-
-        function connectParticles() {
-            for (let a = 0; a < particles.length; a++) {
-                for (let b = a + 1; b < particles.length; b++) {
-                    let dx = particles[a].x - particles[b].x;
-                    let dy = particles[a].y - particles[b].y;
-                    let dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 120) {
-                        ctx.strokeStyle = `rgba(0, 240, 255, ${1 - dist / 120})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[a].x, particles[a].y);
-                        ctx.lineTo(particles[b].x, particles[b].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            connectParticles();
-            requestAnimationFrame(animateParticles);
-        }
+        function connectParticles() { for (let a = 0; a < particles.length; a++) { for (let b = a + 1; b < particles.length; b++) { let dx = particles[a].x - particles[b].x; let dy = particles[a].y - particles[b].y; let dist = Math.sqrt(dx * dx + dy * dy); if (dist < 120) { ctx.strokeStyle = `rgba(0, 240, 255, ${1 - dist / 120})`; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(particles[a].x, particles[a].y); ctx.lineTo(particles[b].x, particles[b].y); ctx.stroke(); } } } }
+        function animateParticles() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach(p => { p.update(); p.draw(); }); connectParticles(); requestAnimationFrame(animateParticles); }
         animateParticles();
+        canvas.addEventListener('mousemove', (e) => { const rect = canvas.getBoundingClientRect(); mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top; });
+        canvas.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
 
-        canvas.addEventListener('mousemove', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            mouse.x = e.clientX - rect.left;
-            mouse.y = e.clientY - rect.top;
-        });
-        canvas.addEventListener('mouseout', () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
-
-        // ---- Face Recognition Camera App ----
+        // Face Recognition Camera
         const video = document.getElementById('camera-feed');
         const scanBtn = document.getElementById('scan-btn');
         const faceStatus = document.getElementById('face-status');
-        const matchName = document.getElementById('match-name');
-        const matchProb = document.getElementById('match-prob');
-        const matchThreat = document.getElementById('match-threat');
         let isCameraActive = false;
-
         async function startCamera() {
-            try {
-                // Request front facing camera specifically
-                cameraStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: "user" }
-                });
-                video.srcObject = cameraStream;
-                isCameraActive = true;
-                scanBtn.innerText = "INITIATE SCAN";
-                faceStatus.innerText = "LIVE FEED // CAM ACTIVE";
-                faceStatus.style.color = "#39ff14";
-            } catch (err) {
-                console.error("Camera access failed:", err);
-                faceStatus.innerText = "ERROR: ACCESS DENIED";
-                faceStatus.style.color = "#ff3b3b";
-                scanBtn.innerText = "RETRY CAMERA ACCESS";
-            }
+            try { cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } }); video.srcObject = cameraStream; isCameraActive = true; scanBtn.innerText = "INITIATE SCAN"; faceStatus.innerText = "LIVE FEED // CAM ACTIVE"; faceStatus.style.color = "#39ff14"; } 
+            catch (err) { console.error("Camera access failed:", err); faceStatus.innerText = "ERROR: ACCESS DENIED"; faceStatus.style.color = "#ff3b3b"; scanBtn.innerText = "RETRY CAMERA ACCESS"; }
         }
-
-        function stopCamera() {
-            if (cameraStream) {
-                cameraStream.getTracks().forEach(track => track.stop());
-                cameraStream = null;
-                video.srcObject = null;
-                isCameraActive = false;
-                scanBtn.innerText = "ACTIVATE CAMERA";
-                faceStatus.innerText = "CAMERA OFFLINE";
-                faceStatus.style.color = "#888";
-            }
-        }
-
+        function stopCamera() { if (cameraStream) { cameraStream.getTracks().forEach(track => track.stop()); cameraStream = null; video.srcObject = null; isCameraActive = false; scanBtn.innerText = "ACTIVATE CAMERA"; faceStatus.innerText = "CAMERA OFFLINE"; faceStatus.style.color = "#888"; } }
         scanBtn.addEventListener('click', () => {
-            if (!isCameraActive) {
-                startCamera();
-            } else {
-                // Run Scan
-                scanBtn.disabled = true;
-                scanBtn.innerText = "SCANNING...";
-                faceStatus.innerText = "ANALYZING BIOMETRICS...";
-                faceStatus.style.color = "#ffb300";
-                matchName.innerText = "SEARCHING DATABASE...";
-                matchProb.innerText = "0.00%";
-                matchThreat.innerText = "CALCULATING...";
-
+            if (!isCameraActive) startCamera();
+            else {
+                scanBtn.disabled = true; scanBtn.innerText = "SCANNING..."; faceStatus.innerText = "ANALYZING BIOMETRICS..."; faceStatus.style.color = "#ffb300";
+                document.getElementById('match-name').innerText = "SEARCHING...";
+                document.getElementById('match-prob').innerText = "0.00%";
                 setTimeout(() => {
-                    faceStatus.innerText = "MATCH FOUND";
-                    faceStatus.style.color = "#39ff14";
-                    matchName.innerText = "SUBJECT 84-B // 'THE GHOST'";
-                    matchName.style.color = "#ff3b3b";
-                    
-                    let prob = 0;
-                    const probInterval = setInterval(() => {
-                        prob += Math.random() * 10;
-                        if (prob >= 98.7) {
-                            prob = 98.7;
-                            clearInterval(probInterval);
-                            scanBtn.disabled = false;
-                            scanBtn.innerText = "RE-INITIATE SCAN";
-                        }
-                        matchProb.innerText = prob.toFixed(2) + "%";
-                    }, 100);
-
-                    matchThreat.innerText = "EXTREME";
-                    matchThreat.style.color = "#ff3b3b";
+                    faceStatus.innerText = "MATCH FOUND"; faceStatus.style.color = "#39ff14";
+                    document.getElementById('match-name').innerText = "SUBJECT 84-B // 'THE GHOST'";
+                    document.getElementById('match-name').style.color = "#ff3b3b";
+                    let prob = 0; const probInterval = setInterval(() => { prob += Math.random() * 10; if (prob >= 98.7) { prob = 98.7; clearInterval(probInterval); scanBtn.disabled = false; scanBtn.innerText = "RE-INITIATE SCAN"; } document.getElementById('match-prob').innerText = prob.toFixed(2) + "%"; }, 100);
                 }, 2500);
             }
         });
 
-        // ---- Secure Comms Encryption ----
-        const commsInput = document.getElementById('comms-input');
-        const commsOutput = document.getElementById('comms-output');
-        
+        // Secure Comms
+        const commsInput = document.getElementById('comms-input'); const commsOutput = document.getElementById('comms-output');
         document.getElementById('encrypt-btn').addEventListener('click', () => {
             const text = commsInput.value.trim();
-            if (!text) {
-                commsOutput.innerText = "// ERROR: NO INPUT DETECTED";
-                commsOutput.style.color = "#ff3b3b";
-                return;
-            }
-            // Fake encryption with Base64 + some scrambling
+            if (!text) { commsOutput.innerText = "// ERROR: NO INPUT DETECTED"; commsOutput.style.color = "#ff3b3b"; return; }
             const encoded = btoa(text).split('').reverse().join('');
-            commsOutput.innerText = `SIB-ENC:: ${encoded}`;
-            commsOutput.style.color = "#39ff14";
+            commsOutput.innerText = `SIB-ENC:: ${encoded}`; commsOutput.style.color = "#39ff14";
         });
-
         document.getElementById('decrypt-btn').addEventListener('click', () => {
             const text = commsInput.value.trim();
-            if (!text || !text.startsWith('SIB-ENC::')) {
-                commsOutput.innerText = "// ERROR: INVALID CIPHER FORMAT";
-                commsOutput.style.color = "#ff3b3b";
-                return;
-            }
-            try {
-                const cleanText = text.replace('SIB-ENC::', '').trim();
-                const decoded = atob(cleanText.split('').reverse().join(''));
-                commsOutput.innerText = `> ${decoded}`;
-                commsOutput.style.color = "#00f0ff";
-            } catch (e) {
-                commsOutput.innerText = "// ERROR: CORRUPTED DATA STREAM";
-                commsOutput.style.color = "#ff3b3b";
-            }
+            if (!text || !text.startsWith('SIB-ENC::')) { commsOutput.innerText = "// ERROR: INVALID CIPHER FORMAT"; commsOutput.style.color = "#ff3b3b"; return; }
+            try { const cleanText = text.replace('SIB-ENC::', '').trim(); const decoded = atob(cleanText.split('').reverse().join('')); commsOutput.innerText = `> ${decoded}`; commsOutput.style.color = "#00f0ff"; } 
+            catch (e) { commsOutput.innerText = "// ERROR: CORRUPTED DATA STREAM"; commsOutput.style.color = "#ff3b3b"; }
         });
 
-        // ---- GPS Radar Ping ----
-        function updatePing() {
-            const ping = Math.floor(Math.random() * 40) + 10;
-            document.getElementById('ping-time').innerText = ping + "ms";
-        }
-        setInterval(updatePing, 2000);
-        updatePing();
+        // GPS Radar Ping
+        function updatePing() { const ping = Math.floor(Math.random() * 40) + 10; document.getElementById('ping-time').innerText = ping + "ms"; }
+        setInterval(updatePing, 2000); updatePing();
 
-        // ---- Logout Button Simulation ----
+        // Mission Countdown Timer
+        const countDownDate = new Date().getTime() + (2 * 60 * 60 * 1000);
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("countdown-timer").innerHTML = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+        setInterval(updateCountdown, 1000); updateCountdown();
+
+        // Crypto Brute Force
+        const crackBtn = document.getElementById('crack-btn');
+        const crackOutput = document.getElementById('crack-output');
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%";
+        crackBtn.addEventListener('click', () => {
+            crackBtn.disabled = true; crackBtn.innerText = "CRACKING...";
+            let iterations = 0;
+            const interval = setInterval(() => {
+                crackOutput.innerText = Array.from({ length: 16 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+                iterations++;
+                if (iterations > 15) {
+                    clearInterval(interval);
+                    crackOutput.innerText = "ACCESS_GRANTED_9921";
+                    crackOutput.style.color = "#39ff14";
+                    crackBtn.disabled = false; crackBtn.innerText = "INITIATE CRACK";
+                }
+            }, 80);
+        });
+
+        // Logout
         document.getElementById('logout-btn').addEventListener('click', function() {
             this.innerText = "TERMINATING...";
             setTimeout(() => {
-                this.innerText = "SESSION ENDED";
-                this.style.borderColor = '#4b5563';
-                this.style.color = '#4b5563';
-                this.style.cursor = 'not-allowed';
-                this.disabled = true;
-                stopCamera(); // Ensure camera turns off on logout
+                this.innerText = "SESSION ENDED"; this.style.borderColor = '#4b5563'; this.style.color = '#4b5563'; this.style.cursor = 'not-allowed'; this.disabled = true;
+                stopCamera();
             }, 1500);
         });
     </script>
